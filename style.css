@@ -118,7 +118,7 @@ a {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transition: opacity 0.6s ease;
   pointer-events: none;
@@ -313,6 +313,14 @@ a {
   height: 100%;
   border: none;
 }
+/* mobile video */
+@media (max-width: 768px) {
+  .modal__video iframe {
+    width: 70%;
+    height: 70%;
+    margin: 0 auto;
+  }
+}
 
 /* FOOTER */
 .footer {
@@ -371,7 +379,7 @@ a {
   transform: scale(1.12);
 }
 
-/* RESPONSIVE — 575px and below */
+/* RESPONSIVE — 575px */
 @media (max-width: 575px) {
   /* Header: user to LEFT */
   .header {
@@ -379,7 +387,7 @@ a {
     padding: 0 16px;
   }
 
-  /* Banner: hide thumbnails, taller crop */
+  /* Banner */
   .banner__thumbs {
     display: none;
   }
@@ -387,7 +395,7 @@ a {
     aspect-ratio: 4 / 3;
   }
 
-  /* Card: stack panels vertically */
+  /* Card */
   .card {
     grid-template-columns: 1fr;
   }
@@ -428,5 +436,67 @@ a {
   .modal__close {
     top: -30px;
     font-size: 11px;
+  }
+}
+
+/* THUMBNAIL BUTTONS */
+.banner__thumb-btn {
+  width: 100%;
+  flex: 1;
+  aspect-ratio: 16/9;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  padding: 4px;
+}
+
+.banner__thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.banner__thumb-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+.banner__thumb-btn.active {
+  opacity: 1;
+  border-color: var(--color-gold);
+  box-shadow: 0 4px 12px rgba(200, 146, 42, 0.3);
+}
+
+/* MODAL IMPROVEMENTS */
+.modal__close {
+  position: absolute;
+  top: -45px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal__close:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold-hover);
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 575px) {
+  .banner__thumbs {
+    display: none;
+  }
+  .banner__main {
+    aspect-ratio: 4/3;
   }
 }
